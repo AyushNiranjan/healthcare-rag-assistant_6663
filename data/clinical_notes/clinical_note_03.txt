@@ -1,0 +1,12 @@
+Patient ID: P003
+Encounter Date: 2026-10-03
+
+Laboratory Results:
+eGFR: 38 mL/min/1.73m2.
+
+Assessment:
+Physician-documented chronic kidney disease
+stage 3b.
+
+Plan:
+Regular renal function monitoring.

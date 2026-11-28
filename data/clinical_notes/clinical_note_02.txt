@@ -1,0 +1,14 @@
+Patient ID: P002
+Encounter Date: 2026-10-02
+
+Chief Complaint:
+Elevated blood pressure.
+
+Vitals:
+Blood pressure: 150/95 mmHg.
+
+Assessment:
+Confirmed essential hypertension.
+
+Medication:
+Amlodipine.

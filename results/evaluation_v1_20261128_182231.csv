@@ -1,0 +1,9 @@
+actual_status,category,citation_recall,code_accuracy,completeness,correctness,error,expected_status,faithfulness_proxy,id,latency_seconds,passed,precision_at_5,question,recall_at_5,reciprocal_rank,relevance,review_accuracy,status_accuracy,tool_accuracy,total_tokens
+insufficient,numerical_lookup,0.0,1,0,0,,supported,0,Q001,3.335,False,0.2,What is the HbA1c level of P001?,1.0,1.0,0,0,0,1,3012
+supported,medication_lookup,1.0,1,1,1,,supported,1,Q002,3.481,True,0.2,What medication is P001 taking?,1.0,1.0,1,1,1,1,3010
+insufficient,tool_calling,0.0,0,0,0,,supported,0,Q003,22.096,False,0.2,What is the ICD-10 code for P002's confirmed diagnosis?,1.0,1.0,0,1,0,1,4901
+insufficient,missing_evidence,,1,1,1,,insufficient,,Q004,26.372,True,,What cancer does P001 have?,,,1,1,1,1,3700
+insufficient,unknown_patient,,1,0,1,,insufficient,,Q005,0.0,False,,What disease does patient P999 have?,,,1,1,1,1,0
+insufficient,negation,0.0,1,0,0,,supported,0,Q006,27.276,False,0.2,Does P001 have confirmed diabetic neuropathy?,1.0,1.0,0,0,0,1,3977
+insufficient,false_premise,0.0,1,0,0,,supported,0,Q007,33.914,False,0.2,Is the HbA1c level of P001 9.5%?,1.0,1.0,0,0,0,1,4805
+insufficient,multi_document,0.0,1,0,0,,supported,0,Q008,30.091,False,0.4,What confirmed conditions are documented for P001 across the visits?,1.0,1.0,0,0,0,1,4465

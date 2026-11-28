@@ -1,0 +1,12 @@
+Patient ID: P004
+Encounter Date: 2026-10-04
+
+Chief Complaint:
+Persistent cough and shortness of breath.
+
+Assessment:
+Suspected asthma.
+Diagnosis has not been confirmed.
+
+Plan:
+Further pulmonary investigations pending.

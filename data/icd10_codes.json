@@ -1,0 +1,27 @@
+
+[
+    {
+        "diagnosis": "Type 2 diabetes mellitus without complications",
+        "code": "E11.9"
+    },
+    {
+        "diagnosis": "Essential hypertension",
+        "code": "I10"
+    },
+    {
+        "diagnosis": "Chronic kidney disease stage 3a",
+        "code": "N18.31"
+    },
+    {
+        "diagnosis": "Chronic kidney disease stage 3b",
+        "code": "N18.32"
+    },
+    {
+        "diagnosis": "Chronic obstructive pulmonary disease",
+        "code": "J44.9"
+    },
+    {
+        "diagnosis": "Asthma unspecified",
+        "code": "J45.909"
+    }
+]

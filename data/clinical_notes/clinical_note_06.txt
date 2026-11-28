@@ -1,0 +1,13 @@
+Patient ID: P005
+Encounter Date: 2026-10-06
+
+Document Type:
+Discharge summary.
+
+Assessment:
+Confirmed chronic obstructive pulmonary disease.
+
+Medical History:
+Previous tobacco use.
+
+No confirmed diagnosis of pneumonia.

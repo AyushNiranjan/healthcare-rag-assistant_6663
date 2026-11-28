@@ -1,0 +1,9 @@
+Synthetic Policy: Diagnosis Verification
+
+For this demonstration, confirmed diagnoses
+must be supported by explicit physician
+documentation.
+
+Suspected diagnoses must be flagged for review.
+Symptoms alone do not establish a confirmed
+diagnosis.

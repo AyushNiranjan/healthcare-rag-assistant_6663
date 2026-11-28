@@ -1,0 +1,9 @@
+Patient ID: P001
+Encounter Date: 2026-10-20
+
+Encounter Type:
+Follow-up visit.
+
+Assessment:
+Type 2 diabetes mellitus without complications.
+Newly documented essential hypertension.

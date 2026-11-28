@@ -1,0 +1,18 @@
+Patient ID: P001
+Encounter Date: 2026-10-01
+
+Chief Complaint:
+Routine diabetes follow-up.
+
+Medical History:
+Type 2 diabetes mellitus.
+
+Medication:
+Metformin 500 mg twice daily.
+
+Laboratory Results:
+HbA1c: 7.2%
+
+Assessment:
+Type 2 diabetes mellitus without complications.
+No confirmed diabetic neuropathy.

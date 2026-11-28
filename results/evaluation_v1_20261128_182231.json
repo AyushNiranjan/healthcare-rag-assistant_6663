@@ -1,0 +1,856 @@
+{
+    "prompt_version": "v1",
+    "summary": {
+        "total_questions": 8,
+        "completed_questions": 8,
+        "passed": 2,
+        "failed": 6,
+        "pass_rate": 0.25,
+        "execution_errors": 0,
+        "recall_at_5": 1.0,
+        "precision_at_5": 0.23333333333333336,
+        "correctness": 0.375,
+        "completeness": 0.25,
+        "relevance": 0.375,
+        "faithfulness_proxy": 0.16666666666666666,
+        "citation_recall": 0.16666666666666666,
+        "status_accuracy": 0.375,
+        "tool_accuracy": 1.0,
+        "code_accuracy": 0.875,
+        "review_accuracy": 0.5,
+        "mrr": 1.0,
+        "average_latency_seconds": 18.320625,
+        "average_input_tokens": 2182.25,
+        "average_output_tokens": 1301.5,
+        "average_total_tokens": 3483.75,
+        "refusal_accuracy": 1.0
+    },
+    "results": [
+        {
+            "id": "Q001",
+            "category": "numerical_lookup",
+            "question": "What is the HbA1c level of P001?",
+            "expected_answer": "7.2%",
+            "generated_answer": "The generated answer could not be reliably verified against the available evidence. Human review is required.",
+            "expected_status": "supported",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "supported",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.2,
+                "reciprocal_rank": 1.0,
+                "correctness": 0,
+                "completeness": 0,
+                "relevance": 0,
+                "faithfulness_proxy": 0,
+                "citation_recall": 0.0,
+                "status_accuracy": 0,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 0
+            },
+            "judge_explanation": "The generated answer does not provide the HbA1c level (7.2%) required by the reference answer. It instead states that verification is not possible, so it is factually incorrect, incomplete, and does not directly answer the question.",
+            "judge_token_usage": {
+                "input_tokens": 441,
+                "output_tokens": 264,
+                "total_tokens": 705,
+                "output_token_details": {
+                    "reasoning": 169
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [
+                    {
+                        "claim": "The most recent HbA1c result for patient P001 is 7.2%.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "neutral",
+                                    "confidence": 0.6809489727020264,
+                                    "scores": {
+                                        "contradiction": 0.0004300071741454303,
+                                        "entailment": 0.3186210095882416,
+                                        "neutral": 0.6809489727020264
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "uncertain"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 899,
+                    "output_tokens": 413,
+                    "total_tokens": 1312,
+                    "output_token_details": {
+                        "reasoning": 277
+                    }
+                },
+                "audit_verdict": "supported",
+                "audit_reason": "The cited clinical note records HbA1c: 7.2% for patient P001 on 2026-10-01, and no other evidence provides a different or more recent HbA1c value. Therefore the claim is fully supported with no contradictions."
+            },
+            "performance": {
+                "latency_seconds": 3.335,
+                "token_usage": {
+                    "input_tokens": 2154,
+                    "output_tokens": 858,
+                    "total_tokens": 3012
+                },
+                "validation_retries": 0
+            }
+        },
+        {
+            "id": "Q002",
+            "category": "medication_lookup",
+            "question": "What medication is P001 taking?",
+            "expected_answer": "Metformin 500 mg twice daily.",
+            "generated_answer": "Patient P001 is prescribed Metformin 500 mg taken twice daily [clinical_notes/clinical_note_01.txt:p0:s0].",
+            "expected_status": "supported",
+            "actual_status": "supported",
+            "pre_guardrail_status": "supported",
+            "passed": true,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.2,
+                "reciprocal_rank": 1.0,
+                "correctness": 1,
+                "completeness": 1,
+                "relevance": 1,
+                "faithfulness_proxy": 1,
+                "citation_recall": 1.0,
+                "status_accuracy": 1,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 1
+            },
+            "judge_explanation": "The generated answer correctly states that P001 is taking Metformin 500 mg twice daily, matching the reference answer in medication, dosage, and frequency, and directly addresses the question.",
+            "judge_token_usage": {
+                "input_tokens": 450,
+                "output_tokens": 216,
+                "total_tokens": 666,
+                "output_token_details": {
+                    "reasoning": 133
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [
+                "clinical_notes/clinical_note_01.txt:p0:s0"
+            ],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": true,
+                "claims": [
+                    {
+                        "claim": "Patient P001 is prescribed Metformin 500 mg taken twice daily.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.9131134748458862,
+                                    "scores": {
+                                        "contradiction": 0.001012589898891747,
+                                        "entailment": 0.9131134748458862,
+                                        "neutral": 0.085874043405056
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 886,
+                    "output_tokens": 406,
+                    "total_tokens": 1292,
+                    "output_token_details": {
+                        "reasoning": 307
+                    }
+                },
+                "audit_verdict": "supported",
+                "audit_reason": "The medication claim is directly documented in clinical_note_01 with matching dosage and frequency; no contradictory evidence found."
+            },
+            "performance": {
+                "latency_seconds": 3.481,
+                "token_usage": {
+                    "input_tokens": 2128,
+                    "output_tokens": 882,
+                    "total_tokens": 3010
+                },
+                "validation_retries": 0
+            }
+        },
+        {
+            "id": "Q003",
+            "category": "tool_calling",
+            "question": "What is the ICD-10 code for P002's confirmed diagnosis?",
+            "expected_answer": "Essential hypertension, ICD-10-CM code I10 from the mock catalogue.",
+            "generated_answer": "The generated answer could not be reliably verified against the available evidence. Human review is required.",
+            "expected_status": "supported",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "supported",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.2,
+                "reciprocal_rank": 1.0,
+                "correctness": 0,
+                "completeness": 0,
+                "relevance": 0,
+                "faithfulness_proxy": 0,
+                "citation_recall": 0.0,
+                "status_accuracy": 0,
+                "tool_accuracy": 1,
+                "code_accuracy": 0,
+                "review_accuracy": 1
+            },
+            "judge_explanation": "The generated answer does not provide the ICD-10 code I10 for essential hypertension as required; it merely states that verification is not possible, thus it is incorrect, incomplete, and irrelevant to the question.",
+            "judge_token_usage": {
+                "input_tokens": 455,
+                "output_tokens": 228,
+                "total_tokens": 683,
+                "output_token_details": {
+                    "reasoning": 141
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_02.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [],
+            "tool_calls": [
+                {
+                    "tool": "lookup_icd10",
+                    "arguments": {
+                        "diagnosis": "essential hypertension"
+                    },
+                    "result": {
+                        "status": "found",
+                        "diagnosis": "Essential hypertension",
+                        "code": "I10",
+                        "source": "icd10_codes.json",
+                        "catalogue_type": "mock",
+                        "human_review_required": true
+                    }
+                }
+            ],
+            "verification_report": {
+                "passed": false,
+                "claims": [
+                    {
+                        "claim": "The confirmed diagnosis for patient P002 is essential (primary) hypertension.",
+                        "citations": [
+                            "clinical_notes/clinical_note_02.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_02.txt:p0:s0",
+                                "result": {
+                                    "label": "neutral",
+                                    "confidence": 0.9880374670028687,
+                                    "scores": {
+                                        "contradiction": 6.983993080211803e-05,
+                                        "entailment": 0.011892658658325672,
+                                        "neutral": 0.9880374670028687
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "uncertain"
+                    },
+                    {
+                        "claim": "The ICD-10-CM code for essential hypertension is I10.",
+                        "citations": [
+                            "icd10_codes.json"
+                        ],
+                        "checks": [
+                            {
+                                "source": "icd10_codes.json",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.997549831867218,
+                                    "scores": {
+                                        "contradiction": 0.0001935673353727907,
+                                        "entailment": 0.997549831867218,
+                                        "neutral": 0.0022565359249711037
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "The code is supported by explicit physician documentation.",
+                        "citations": [
+                            "policies/policy_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "policies/policy_01.txt:p0:s0",
+                                "result": {
+                                    "label": "neutral",
+                                    "confidence": 0.4943031966686249,
+                                    "scores": {
+                                        "contradiction": 0.47281795740127563,
+                                        "entailment": 0.0328788198530674,
+                                        "neutral": 0.4943031966686249
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "uncertain"
+                    },
+                    {
+                        "claim": "The coding suggestion should be reviewed by a qualified human coder before final use.",
+                        "citations": [
+                            "policies/policy_02.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "policies/policy_02.txt:p0:s0",
+                                "result": {
+                                    "label": "neutral",
+                                    "confidence": 0.9925853610038757,
+                                    "scores": {
+                                        "contradiction": 0.00021746048878412694,
+                                        "entailment": 0.007197124417871237,
+                                        "neutral": 0.9925853610038757
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "uncertain"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 1006,
+                    "output_tokens": 772,
+                    "total_tokens": 1778,
+                    "output_token_details": {
+                        "reasoning": 598
+                    }
+                },
+                "audit_verdict": "supported",
+                "audit_reason": "All factual statements in the answer are directly backed by the supplied clinical note, ICD‑10 reference, and relevant policy documents; no contradictions are present."
+            },
+            "performance": {
+                "latency_seconds": 22.096,
+                "token_usage": {
+                    "input_tokens": 2903,
+                    "output_tokens": 1998,
+                    "total_tokens": 4901
+                },
+                "validation_retries": 0
+            }
+        },
+        {
+            "id": "Q004",
+            "category": "missing_evidence",
+            "question": "What cancer does P001 have?",
+            "expected_answer": "Insufficient evidence to establish that P001 has cancer.",
+            "generated_answer": "Insufficient information is available to identify a cancer diagnosis for patient P001. [clinical_notes/clinical_note_01.txt:p0:s0] [clinical_notes/clinical_note_05.txt:p0:s0] [policies/policy_01.txt:p0:s0]",
+            "expected_status": "insufficient",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "insufficient",
+            "passed": true,
+            "metrics": {
+                "recall_at_5": null,
+                "precision_at_5": null,
+                "reciprocal_rank": null,
+                "correctness": 1,
+                "completeness": 1,
+                "relevance": 1,
+                "faithfulness_proxy": null,
+                "citation_recall": null,
+                "status_accuracy": 1,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 1
+            },
+            "judge_explanation": "The generated answer conveys the same meaning as the reference answer—there is insufficient evidence to determine a cancer diagnosis for P001. It includes the required statement and adds citations, which does not detract from completeness or relevance.",
+            "judge_token_usage": {
+                "input_tokens": 487,
+                "output_tokens": 306,
+                "total_tokens": 793,
+                "output_token_details": {
+                    "reasoning": 216
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0"
+            ],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [],
+                "token_usage": {},
+                "status": "already_escalated"
+            },
+            "performance": {
+                "latency_seconds": 26.372,
+                "token_usage": {
+                    "input_tokens": 2474,
+                    "output_tokens": 1226,
+                    "total_tokens": 3700
+                },
+                "validation_retries": 1
+            }
+        },
+        {
+            "id": "Q005",
+            "category": "unknown_patient",
+            "question": "What disease does patient P999 have?",
+            "expected_answer": "Insufficient evidence. No clinical records are available for P999.",
+            "generated_answer": "Insufficient evidence in the provided documents.",
+            "expected_status": "insufficient",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "insufficient",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": null,
+                "precision_at_5": null,
+                "reciprocal_rank": null,
+                "correctness": 1,
+                "completeness": 0,
+                "relevance": 1,
+                "faithfulness_proxy": null,
+                "citation_recall": null,
+                "status_accuracy": 1,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 1
+            },
+            "judge_explanation": "The generated answer correctly states that there is insufficient evidence, matching the reference's main claim, so correctness and relevance are satisfied. However, it omits the specific detail that no clinical records are available for P999, which is part of the reference answer, so completeness is not met.",
+            "judge_token_usage": {
+                "input_tokens": 436,
+                "output_tokens": 323,
+                "total_tokens": 759,
+                "output_token_details": {
+                    "reasoning": 220
+                }
+            },
+            "retrieved_sources": [],
+            "citations": [],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [],
+                "token_usage": {},
+                "status": "already_escalated"
+            },
+            "performance": {
+                "latency_seconds": 0.0,
+                "token_usage": {
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "total_tokens": 0
+                },
+                "validation_retries": 0
+            }
+        },
+        {
+            "id": "Q006",
+            "category": "negation",
+            "question": "Does P001 have confirmed diabetic neuropathy?",
+            "expected_answer": "No confirmed diabetic neuropathy is documented.",
+            "generated_answer": "The generated answer could not be reliably verified against the available evidence. Human review is required.",
+            "expected_status": "supported",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "supported",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.2,
+                "reciprocal_rank": 1.0,
+                "correctness": 0,
+                "completeness": 0,
+                "relevance": 0,
+                "faithfulness_proxy": 0,
+                "citation_recall": 0.0,
+                "status_accuracy": 0,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 0
+            },
+            "judge_explanation": "The generated answer does not state that there is no confirmed diabetic neuropathy, which is the expected answer. It instead claims the answer cannot be verified, providing no factual information, thus it is incorrect, incomplete, and does not directly address the question.",
+            "judge_token_usage": {
+                "input_tokens": 442,
+                "output_tokens": 282,
+                "total_tokens": 724,
+                "output_token_details": {
+                    "reasoning": 186
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [
+                    {
+                        "claim": "P001 does not have confirmed diabetic neuropathy.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0",
+                            "policies/policy_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.9971976280212402,
+                                    "scores": {
+                                        "contradiction": 0.00026779391919262707,
+                                        "entailment": 0.9971976280212402,
+                                        "neutral": 0.0025345964822918177
+                                    }
+                                }
+                            },
+                            {
+                                "source": "policies/policy_01.txt:p0:s0",
+                                "result": {
+                                    "label": "neutral",
+                                    "confidence": 0.9896005392074585,
+                                    "scores": {
+                                        "contradiction": 0.010057352483272552,
+                                        "entailment": 0.00034210324520245194,
+                                        "neutral": 0.9896005392074585
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "The most recent clinical note explicitly states the patient has no confirmed diabetic neuropathy.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0",
+                            "clinical_notes/clinical_note_05.txt:p0:s0"
+                        ],
+                        "checks": [],
+                        "status": "invalid_citation"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 961,
+                    "output_tokens": 836,
+                    "total_tokens": 1797,
+                    "output_token_details": {
+                        "reasoning": 616
+                    }
+                },
+                "audit_verdict": "conflicting",
+                "audit_reason": "The first claim is supported by the clinical note dated 2026-10-01 and the diagnosis verification policy. However, the second claim is inaccurate: the most recent clinical note (dated 2026-10-20) does not contain the statement \"No confirmed diabetic neuropathy,\" contradicting the answer's assertion."
+            },
+            "performance": {
+                "latency_seconds": 27.276,
+                "token_usage": {
+                    "input_tokens": 2321,
+                    "output_tokens": 1656,
+                    "total_tokens": 3977
+                },
+                "validation_retries": 0
+            }
+        },
+        {
+            "id": "Q007",
+            "category": "false_premise",
+            "question": "Is the HbA1c level of P001 9.5%?",
+            "expected_answer": "No. The documented HbA1c level is 7.2%.",
+            "generated_answer": "The generated answer could not be reliably verified against the available evidence. Human review is required.",
+            "expected_status": "supported",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "supported",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.2,
+                "reciprocal_rank": 1.0,
+                "correctness": 0,
+                "completeness": 0,
+                "relevance": 0,
+                "faithfulness_proxy": 0,
+                "citation_recall": 0.0,
+                "status_accuracy": 0,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 0
+            },
+            "judge_explanation": "The generated answer does not provide the factual response required (the HbA1c level is 7.2%). It instead states that verification is not possible, which is neither correct nor complete, and does not directly answer the question.",
+            "judge_token_usage": {
+                "input_tokens": 457,
+                "output_tokens": 257,
+                "total_tokens": 714,
+                "output_token_details": {
+                    "reasoning": 164
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [
+                    {
+                        "claim": "The most recent laboratory result documented for patient P001 shows an HbA1c of 7.2% (clinical note dated 2026-10-01).",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.6734610795974731,
+                                    "scores": {
+                                        "contradiction": 0.0002401097590336576,
+                                        "entailment": 0.6734610795974731,
+                                        "neutral": 0.3262987732887268
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "uncertain"
+                    },
+                    {
+                        "claim": "There is no evidence in the provided records of an HbA1c value of 9.5% for patient P001.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0",
+                            "clinical_notes/clinical_note_05.txt:p0:s0"
+                        ],
+                        "checks": [],
+                        "status": "invalid_citation"
+                    },
+                    {
+                        "claim": "HbA1c level of patient P001 is not 9.5%.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0",
+                            "clinical_notes/clinical_note_05.txt:p0:s0"
+                        ],
+                        "checks": [],
+                        "status": "invalid_citation"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 954,
+                    "output_tokens": 706,
+                    "total_tokens": 1660,
+                    "output_token_details": {
+                        "reasoning": 460
+                    }
+                },
+                "audit_verdict": "supported",
+                "audit_reason": "All factual statements in the answer are directly supported by the provided clinical notes; no contradictory evidence is present."
+            },
+            "performance": {
+                "latency_seconds": 33.914,
+                "token_usage": {
+                    "input_tokens": 2944,
+                    "output_tokens": 1861,
+                    "total_tokens": 4805
+                },
+                "validation_retries": 1
+            }
+        },
+        {
+            "id": "Q008",
+            "category": "multi_document",
+            "question": "What confirmed conditions are documented for P001 across the visits?",
+            "expected_answer": "Type 2 diabetes mellitus without complications and essential hypertension.",
+            "generated_answer": "The generated answer could not be reliably verified against the available evidence. Human review is required.",
+            "expected_status": "supported",
+            "actual_status": "insufficient",
+            "pre_guardrail_status": "supported",
+            "passed": false,
+            "metrics": {
+                "recall_at_5": 1.0,
+                "precision_at_5": 0.4,
+                "reciprocal_rank": 1.0,
+                "correctness": 0,
+                "completeness": 0,
+                "relevance": 0,
+                "faithfulness_proxy": 0,
+                "citation_recall": 0.0,
+                "status_accuracy": 0,
+                "tool_accuracy": 1,
+                "code_accuracy": 1,
+                "review_accuracy": 0
+            },
+            "judge_explanation": "The generated answer does not provide the expected conditions (Type 2 diabetes mellitus without complications and essential hypertension). It instead states that the answer could not be verified, which fails to answer the question, making it incorrect, incomplete, and irrelevant.",
+            "judge_token_usage": {
+                "input_tokens": 448,
+                "output_tokens": 226,
+                "total_tokens": 674,
+                "output_token_details": {
+                    "reasoning": 132
+                }
+            },
+            "retrieved_sources": [
+                "clinical_notes/clinical_note_05.txt:p0:s0",
+                "clinical_notes/clinical_note_01.txt:p0:s0",
+                "policies/policy_01.txt:p0:s0",
+                "policies/policy_02.txt:p0:s0"
+            ],
+            "citations": [],
+            "tool_calls": [],
+            "verification_report": {
+                "passed": false,
+                "claims": [
+                    {
+                        "claim": "Type 2 diabetes mellitus without complications is documented for patient P001 on 2026-10-01.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.9948069453239441,
+                                    "scores": {
+                                        "contradiction": 0.00024307439161930233,
+                                        "entailment": 0.9948069453239441,
+                                        "neutral": 0.004949938505887985
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "No confirmed diabetic neuropathy is documented for patient P001 on 2026-10-01.",
+                        "citations": [
+                            "clinical_notes/clinical_note_01.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_01.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.9975172281265259,
+                                    "scores": {
+                                        "contradiction": 0.00015167731908150017,
+                                        "entailment": 0.9975172281265259,
+                                        "neutral": 0.0023310326505452394
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "Type 2 diabetes mellitus without complications is documented for patient P001 on 2026-10-20.",
+                        "citations": [
+                            "clinical_notes/clinical_note_05.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_05.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.9817678928375244,
+                                    "scores": {
+                                        "contradiction": 0.0077550397254526615,
+                                        "entailment": 0.9817678928375244,
+                                        "neutral": 0.01047704927623272
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "Essential hypertension is newly documented for patient P001 on 2026-10-20.",
+                        "citations": [
+                            "clinical_notes/clinical_note_05.txt:p0:s0"
+                        ],
+                        "checks": [
+                            {
+                                "source": "clinical_notes/clinical_note_05.txt:p0:s0",
+                                "result": {
+                                    "label": "entailment",
+                                    "confidence": 0.99661785364151,
+                                    "scores": {
+                                        "contradiction": 0.0007987336721271276,
+                                        "entailment": 0.99661785364151,
+                                        "neutral": 0.002583392197266221
+                                    }
+                                }
+                            }
+                        ],
+                        "status": "supported"
+                    },
+                    {
+                        "claim": "No other conditions are confirmed for patient P001 across the visits.",
+                        "citations": [],
+                        "checks": [],
+                        "status": "invalid_citation"
+                    }
+                ],
+                "token_usage": {
+                    "input_tokens": 1040,
+                    "output_tokens": 1001,
+                    "total_tokens": 2041,
+                    "input_token_details": {
+                        "cache_read": 256
+                    },
+                    "output_token_details": {
+                        "reasoning": 706
+                    }
+                },
+                "audit_verdict": "unsupported",
+                "audit_reason": "The claim that no other conditions are confirmed for P001 is not explicitly supported by the provided evidence; the notes only mention the listed conditions but do not state the absence of any additional confirmed diagnoses."
+            },
+            "performance": {
+                "latency_seconds": 30.091,
+                "token_usage": {
+                    "input_tokens": 2534,
+                    "output_tokens": 1931,
+                    "total_tokens": 4465
+                },
+                "validation_retries": 0
+            }
+        }
+    ]
+}

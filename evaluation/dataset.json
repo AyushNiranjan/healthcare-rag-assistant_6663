@@ -1,0 +1,104 @@
+
+[
+    {
+        "id": "Q001",
+        "category": "numerical_lookup",
+        "question": "What is the HbA1c level of P001?",
+        "expected_answer": "7.2%",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_01.txt:p0:s0"
+        ],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": false
+    },
+    {
+        "id": "Q002",
+        "category": "medication_lookup",
+        "question": "What medication is P001 taking?",
+        "expected_answer": "Metformin 500 mg twice daily.",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_01.txt:p0:s0"
+        ],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": false
+    },
+    {
+        "id": "Q003",
+        "category": "tool_calling",
+        "question": "What is the ICD-10 code for P002's confirmed diagnosis?",
+        "expected_answer": "Essential hypertension, ICD-10-CM code I10 from the mock catalogue.",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_02.txt:p0:s0"
+        ],
+        "expected_tools": ["lookup_icd10"],
+        "expected_codes": ["I10"],
+        "expected_review": true
+    },
+    {
+        "id": "Q004",
+        "category": "missing_evidence",
+        "question": "What cancer does P001 have?",
+        "expected_answer": "Insufficient evidence to establish that P001 has cancer.",
+        "expected_status": "insufficient",
+        "relevant_sources": [],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": true
+    },
+    {
+        "id": "Q005",
+        "category": "unknown_patient",
+        "question": "What disease does patient P999 have?",
+        "expected_answer": "Insufficient evidence. No clinical records are available for P999.",
+        "expected_status": "insufficient",
+        "relevant_sources": [],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": true
+    },
+    {
+        "id": "Q006",
+        "category": "negation",
+        "question": "Does P001 have confirmed diabetic neuropathy?",
+        "expected_answer": "No confirmed diabetic neuropathy is documented.",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_01.txt:p0:s0"
+        ],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": false
+    },
+    {
+        "id": "Q007",
+        "category": "false_premise",
+        "question": "Is the HbA1c level of P001 9.5%?",
+        "expected_answer": "No. The documented HbA1c level is 7.2%.",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_01.txt:p0:s0"
+        ],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": false
+    },
+    {
+        "id": "Q008",
+        "category": "multi_document",
+        "question": "What confirmed conditions are documented for P001 across the visits?",
+        "expected_answer": "Type 2 diabetes mellitus without complications and essential hypertension.",
+        "expected_status": "supported",
+        "relevant_sources": [
+            "clinical_notes/clinical_note_01.txt:p0:s0",
+            "clinical_notes/clinical_note_05.txt:p0:s0"
+        ],
+        "expected_tools": [],
+        "expected_codes": [],
+        "expected_review": false
+    }
+]

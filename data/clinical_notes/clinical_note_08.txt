@@ -1,0 +1,13 @@
+Patient ID: P003
+Encounter Date: 2026-10-03
+
+Document Type:
+Secondary clinical note.
+
+Assessment:
+Chronic kidney disease stage 3a.
+
+Documentation Status:
+The recorded stage conflicts with another
+clinical note from the same encounter.
+Clinical clarification is required.

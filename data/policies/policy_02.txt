@@ -1,0 +1,10 @@
+Synthetic Policy: Medical Coding Review
+
+Every suggested medical code must have
+supporting clinical evidence.
+
+Missing or conflicting information must be
+flagged for human review.
+
+AI-generated coding suggestions must be
+reviewed before submission.
